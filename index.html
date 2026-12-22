@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>กล่องสุ่มดวงวันนี้ 🎁</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: linear-gradient(135deg, #1e1e2f, #2d1b4e, #0f172a);
+      color: #ffffff;
+      padding: 20px;
+      text-align: center;
+    }
+
+    .card {
+      background: rgba(255, 255, 255, 0.08);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      border-radius: 24px;
+      padding: 36px 24px;
+      width: 100%;
+      max-width: 480px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+    }
+
+    h1 {
+      font-size: 1.7rem;
+      margin-bottom: 8px;
+      color: #facc15;
+    }
+
+    .subtitle {
+      font-size: 0.95rem;
+      color: #cbd5e1;
+      margin-bottom: 24px;
+    }
+
+    .box-stage {
+      font-size: 5rem;
+      margin: 16px 0;
+      cursor: pointer;
+      display: inline-block;
+      transition: transform 0.2s;
+      user-select: none;
+    }
+
+    .box-stage:hover {
+      transform: scale(1.1);
+    }
+
+    .shake {
+      animation: shakeAnim 0.45s ease-in-out;
+    }
+
+    @keyframes shakeAnim {
+      0% { transform: rotate(0deg) scale(1); }
+      20% { transform: rotate(-15deg) scale(1.15); }
+      40% { transform: rotate(15deg) scale(1.15); }
+      60% { transform: rotate(-12deg) scale(1.1); }
+      80% { transform: rotate(12deg) scale(1.1); }
+      100% { transform: rotate(0deg) scale(1); }
+    }
+
+    .result-box {
+      min-height: 120px;
+      background: rgba(0, 0, 0, 0.35);
+      border: 2px dashed rgba(250, 204, 21, 0.45);
+      border-radius: 16px;
+      padding: 20px;
+      margin: 16px 0 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .tag {
+      font-size: 0.78rem;
+      font-weight: 700;
+      background: #ef4444;
+      color: #fff;
+      padding: 3px 10px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+      display: none;
+    }
+
+    .tag.quote {
+      background: #3b82f6;
+    }
+
+    .result-text {
+      font-size: 1.35rem;
+      font-weight: 800;
+      line-height: 1.45;
+      color: #f8fafc;
+    }
+
+    .btn-open {
+      background: linear-gradient(135deg, #facc15, #f97316);
+      color: #111827;
+      border: none;
+      padding: 14px 28px;
+      font-size: 1.1rem;
+      font-weight: 800;
+      border-radius: 14px;
+      cursor: pointer;
+      width: 100%;
+      box-shadow: 0 8px 20px rgba(249, 115, 22, 0.35);
+      transition: transform 0.15s, opacity 0.15s;
+    }
+
+    .btn-open:active {
+      transform: scale(0.96);
+    }
+
+    .count-text {
+      margin-top: 14px;
+      font-size: 0.82rem;
+      color: #94a3b8;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>🎁 กล่องสุ่มคำอวยพร</h1>
+    <p class="subtitle">กดเปิดกล่องเพื่อรับข้อความพิเศษสำหรับมึงโดยเฉพาะ</p>
+
+    <div id="gift-box" class="box-stage" onclick="openBox()">🎁</div>
+
+    <div class="result-box">
+      <span id="result-tag" class="tag">คำด่า</span>
+      <div id="result-text" class="result-text">กดปุ่มด้านล่างสิจ๊ะ รออะไรอยู่</div>
+    </div>
+
+    <button class="btn-open" onclick="openBox()">🔥 กดสุ่มเลย!</button>
+    <p class="count-text">โดนด่าไปแล้ว: <span id="counter">0</span> ครั้ง</p>
+  </div>
+
+  <script>
+    const messages = [
+      // หมวดด่ากวนตีน
+      { type: "insult", text: "ไอ้ควย ตื่นมาทำเหี้ยไรตอนนี้ ไปนอนต่อเถอะ" },
+      { type: "insult", text: "อ้วนขนาดนี้ ขึ้นตาชั่งทีตาชั่งร้องไห้แล้วมั้ง" },
+      { type: "insult", text: "เตี้ยแล้วยังเอิดอีกนะมึง เหยียบเก้าอี้ก่อนคุยกับกูไหม" },
+      { type: "insult", text: "ควยเอ๊ย หน้าตาเหมือนคนเพิ่งตื่นตลอด 24 ชั่วโมง" },
+      { type: "insult", text: "นี่คนหรือตุ่มน้ำวะ เดินทีแผ่นดินสะเทือน" },
+      { type: "insult", text: "ความสูงมึงหยุดตั้งแต่ ป.4 เหรอวะ เตี้ยจัด" },
+      { type: "insult", text: "สมองมึงมีไว้แค่กันกะโหลกยุบใช่มั้ย ไอ้ควย" },
+      { type: "insult", text: "กินขนาดนี้ ไม่แปลกใจทำไมเสื้อติดกระดุมไม่ถึงคอ" },
+      { type: "insult", text: "อย่าทำเป็นเก่งเลย ก้มเก็บของทีติดพุงตัวเองอยู่เลย" },
+      { type: "insult", text: "ยืนข้างมึงแล้วกูดูสูงขึ้น 30 เซนต์เลยว่ะ ขอบใจนะ" },
+      { type: "insult", text: "ไอ้อ้วนเตี้ยเอ๊ย คอมโบหายากจัดๆ" },
+      { type: "insult", text: "เกิดมาเพื่อกิน นอน แล้วก็โดนกูด่านี่แหละมึงอะ" },
+
+      // หมวดคำคมกวนตีนเอิดๆ
+      { type: "quote", text: "ชีวิตไม่ต้องมีเป้าหมายก็ได้ ขอแค่ไม่โง่เหมือนมึงก็พอ" },
+      { type: "quote", text: "การออกกำลังกายเป็นเรื่องดี แต่ของมึงน่าจะต้องใช้ปาฏิหาริย์" },
+      { type: "quote", text: "ต้นไม้ยังมีวันโต แต่ความสูงมึงคงไม่โตแล้วล่ะ" },
+      { type: "quote", text: "อย่าเอาความอ้วนมาอ้างว่าน่ารัก เพราะมันคือไขมันล้วนๆ" },
+      { type: "quote", text: "ฟ้าหลังฝนย่อมสดใส แต่หน้ามึงจะเหมือนเดิมตลอดไป" },
+      { type: "quote", text: "ความพยายามอยู่ที่ไหน ความสำเร็จอยู่ที่นั่น แต่ถ้าเป็นมึงอยู่ที่เดิม" },
+      { type: "quote", text: "ถ้าไม่มีอะไรจะพูด ก็หุบปากแล้วไปลดความอ้วนซะ" },
+      { type: "quote", text: "คนเราสูงไม่เท่ากัน แต่อย่างน้อยกูก็มองเห็นหัวมึงจากด้านบน" }
+    ];
+
+    let lastIndex = -1;
+    let count = 0;
+
+    function openBox() {
+      const box = document.getElementById("gift-box");
+      const textEl = document.getElementById("result-text");
+      const tagEl = document.getElementById("result-tag");
+      const counterEl = document.getElementById("counter");
+
+      // เอฟเฟกต์กล่องสั่น
+      box.classList.remove("shake");
+      void box.offsetWidth;
+      box.classList.add("shake");
+      box.textContent = "💥";
+
+      // สุ่มไม่ให้ซ้ำกับรอบก่อน
+      let randomIndex;
+      do {
+        randomIndex = Math.floor(Math.random() * messages.length);
+      } while (randomIndex === lastIndex);
+      lastIndex = randomIndex;
+
+      const picked = messages[randomIndex];
+
+      setTimeout(() => {
+        box.textContent = "🎁";
+        tagEl.style.display = "inline-block";
+        if (picked.type === "insult") {
+          tagEl.textContent = "🤬 ด่าตรงๆ";
+          tagEl.className = "tag";
+        } else {
+          tagEl.textContent = "😎 คำคมเอิดๆ";
+          tagEl.className = "tag quote";
+        }
+        textEl.textContent = picked.text;
+        count++;
+        counterEl.textContent = count;
+      }, 250);
+    }
+  </script>
+</body>
+</html>
